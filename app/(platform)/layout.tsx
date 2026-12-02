@@ -1,4 +1,5 @@
 import PlatformSidebar from "@/components/platform/PlatformSidebar";
+import PlatformMobileNav from "@/components/platform/PlatformMobileNav";
 import type { ReactNode } from "react"
 
 const PlatformLayout = ({
@@ -7,10 +8,24 @@ const PlatformLayout = ({
 ) => {
   return (
     <div className="flex min-h-screen bg-background text-foreground">
-      <PlatformSidebar/>
 
-      <div className="min-w-0 flex-1">
-        {children}
+      <div className="mx-auto flex min-h-screen w-full max-w-[1680px]">
+        {/* Desktop navigation */}
+        <PlatformSidebar/>
+
+        {/* Main application area */}
+        <div className="flex min-w-0 flex-1 flex-col">
+
+          {/* Mobile navigation */}
+          <PlatformMobileNav/>
+
+          {/* Page content */}
+          <div className="min-w-0 flex-1">
+            <div className="mx-auto w-full max-w-370 min-w-0">
+              {children}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )
