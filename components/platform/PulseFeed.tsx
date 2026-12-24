@@ -150,69 +150,97 @@ const PulseFeed = () => {
 
     const [posts, setPosts] = useState<FeedPost[]>(mockPosts);
 
-const handleToggleLike = (postId: string) => {
-    setPosts((currentPosts) =>
-        currentPosts.map((post) => {
-            if (post.id !== postId) {
-                return post;
-            }
+    const handleToggleLike = (postId: string) => {
+        setPosts((currentPosts) =>
+            currentPosts.map((post) => {
+                if (post.id !== postId) {
+                    return post;
+                }
 
-            const newLikedState = !post.likedByYou;
+                const newLikedState = !post.likedByYou;
 
-            return {
-                ...post,
-                likedByYou: newLikedState,
-                reactions: post.reactions + (newLikedState ? 1 : -1)
-            };
-        })
-    );
-};
+                return {
+                    ...post,
+                    likedByYou: newLikedState,
+                    reactions: post.reactions + (newLikedState ? 1 : -1)
+                };
+            })
+        );
+    };
 
-    return (
-        <section className="min-w-0">
+    const handleCreatePost = (content: string) => {
+        const newPost: FeedPost = {
+            id: `fragment-${crypto.randomUUID()}`,
 
-            {/* Greeting */}
-            <header className="mb-8">
-                <p className="uppercase font-medium text-[11px] tracking-[0.22em] text-accent">
-                    YOUR SPACE / PULSE
-                </p>
+            author: {
+                name: "You",
+                username: "you",
+                initials: "Y",
+                avatarTone: "violet",
+            },
 
-                <h1 className={`${displayFont.className} mt-3 text-4xl leading-tight tracking-tight text-foreground sm:text-5xl`}>
-                    Good morning.
-                </h1>
+            timestamp: "Just now",
+            topic: "Personal reflections",
 
-                <p className="max-w-lg mt-3 text-sm leading-7 text-muted">
-                    Here&apos;s what&apos;s moving across Orphic today.
-                    Explore new perspectives and join the conversations
-                    that stay with you.
-                </p>
-            </header>
+            content,
 
-            {/* Post composer */}
-            <PostComposer />
+            reactions: 0,
+            replies: 0,
+            likedByYou: false,
+        };
 
-            {/* Feed */}
-            <div className="mt-10">
+        // Add the new Fragment at the beginning.
+        setPosts((currentPosts) => [
+            newPost,
+            ...currentPosts,
+        ])
+    }
 
-                <div className="mb-5 flex items-center justify-between">
-                    <h2 className={`${displayFont.className} text-2xl text-foreground`}>
-                        Your current
-                    </h2>
+return (
+    <section className="min-w-0">
 
-                    <span className="uppercase text-[10px] tracking-[0.16em] text-muted">
-                        RECENT
-                    </span>
-                </div>
+        {/* Greeting */}
+        <header className="mb-8">
+            <p className="uppercase font-medium text-[11px] tracking-[0.22em] text-accent">
+                YOUR SPACE / PULSE
+            </p>
 
-                <div className="border-t border-border">
-                    {posts.map((post) => (
-                        <FeedPostItem key={post.id} post={post} onToggleLike={handleToggleLike} />
-                    ))}
-                </div>
+            <h1 className={`${displayFont.className} mt-3 text-4xl leading-tight tracking-tight text-foreground sm:text-5xl`}>
+                Good morning.
+            </h1>
+
+            <p className="max-w-lg mt-3 text-sm leading-7 text-muted">
+                Here&apos;s what&apos;s moving across Orphic today.
+                Explore new perspectives and join the conversations
+                that stay with you.
+            </p>
+        </header>
+
+        {/* Post composer */}
+        <PostComposer onCreatePost={handleCreatePost} />
+
+        {/* Feed */}
+        <div className="mt-10">
+
+            <div className="mb-5 flex items-center justify-between">
+                <h2 className={`${displayFont.className} text-2xl text-foreground`}>
+                    Your current
+                </h2>
+
+                <span className="uppercase text-[10px] tracking-[0.16em] text-muted">
+                    RECENT
+                </span>
             </div>
 
-        </section>
-    )
+            <div className="border-t border-border">
+                {posts.map((post) => (
+                    <FeedPostItem key={post.id} post={post} onToggleLike={handleToggleLike} />
+                ))}
+            </div>
+        </div>
+
+    </section>
+)
 }
 
 export default PulseFeed;
