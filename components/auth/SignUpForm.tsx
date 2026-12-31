@@ -102,8 +102,7 @@ const SignUpForm = () => {
                 return;
             }
 
-            router.push("/pulse");
-            router.refresh();
+            router.replace("/pulse");;
         } catch {
             setServerError(
                 "Something went wrong while creating your account. Please try again."

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { platformNavigationItems } from "./platformNavigation";
+import SignOutButton from "@/components/auth/SignOutButton";
 
 const baseItemStyles = "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors";
 
@@ -58,6 +59,10 @@ const PlatformSidebar = () => {
                 <div className="mt-auto border-t border-border px-3 pt-5">
                     <p className="text-xs text-muted">People. Ideas. Moments.</p>
                     <p className="mt-1 text-[10px] tracking-wider text-accent">TOGETHER.</p>
+
+                    <div className="mt-5">
+                        <SignOutButton />
+                    </div>
                 </div>
 
     </aside>

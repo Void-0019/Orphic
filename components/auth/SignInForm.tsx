@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useRef, useState,} from "react";
 
 import { authClient } from "@/lib/auth-client";
@@ -35,8 +34,6 @@ function getSignInErrorMessage(code?: string): string {
 
 
 const SignInForm = () => {
-
-  const router = useRouter();
 
   const [values, setValues] = useState<SignInFormValues>(initialValues);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -104,8 +101,7 @@ const SignInForm = () => {
         return;
       }
 
-      router.push("/pulse");
-      router.refresh();
+      window.location.assign("/pulse");
     } catch {
       setServerError(
         "Something went wrong while signing in. Please try again."

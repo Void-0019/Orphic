@@ -29,7 +29,7 @@ const SignOutButton = () => {
         return;
       }
 
-      router.replace("/sign-in");
+      router.replace("/");
       router.refresh();
     } catch {
       setServerError("Something went wrong while signing out.");

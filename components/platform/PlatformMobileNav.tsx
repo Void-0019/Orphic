@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { platformNavigationItems } from "./platformNavigation";
+import SignOutButton from "@/components/auth/SignOutButton";
 
 const PlatformMobileNav = () => {
   return (
@@ -60,6 +61,9 @@ const PlatformMobileNav = () => {
                             );
                         })}
                     </ul>
+                    <div className="mt-3 border-t border-border pt-3">
+                        <SignOutButton />
+                    </div>
                 </nav>
             </details>
         </div>
