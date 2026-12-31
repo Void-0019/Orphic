@@ -1,23 +1,39 @@
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+
+import type { ReactNode } from "react";
+
+import { auth } from "@/lib/auth";
 import PlatformSidebar from "@/components/platform/PlatformSidebar";
 import PlatformMobileNav from "@/components/platform/PlatformMobileNav";
-import type { ReactNode } from "react"
 
-const PlatformLayout = ({
-    children,
-}: Readonly<{children: ReactNode}>
-) => {
+export const instant = false;
+
+const PlatformLayout = async ({
+  children,
+}: Readonly<{
+  children: ReactNode;
+}>) => {
+  // Validate the user's session on the server
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  // Redirect unauthenticated users
+  if (!session) {
+    redirect("/sign-in");
+  }
+
   return (
     <div className="flex min-h-screen bg-background text-foreground">
-
       <div className="mx-auto flex min-h-screen w-full max-w-[1680px]">
         {/* Desktop navigation */}
-        <PlatformSidebar/>
+        <PlatformSidebar />
 
         {/* Main application area */}
         <div className="flex min-w-0 flex-1 flex-col">
-
           {/* Mobile navigation */}
-          <PlatformMobileNav/>
+          <PlatformMobileNav />
 
           {/* Page content */}
           <div className="min-w-0 flex-1">
@@ -28,7 +44,7 @@ const PlatformLayout = ({
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
 export default PlatformLayout;
