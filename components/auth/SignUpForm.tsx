@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useRef, useState} from "react";
 
 import { authClient } from "@/lib/auth-client";
@@ -40,8 +39,6 @@ function getSignUpErrorMessage(code?: string): string {
 
 const SignUpForm = () => {
 
-    const router = useRouter();
-
     const [values, setValues] = useState<SignUpFormValues>(initialValues);
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
     const [serverError, setServerError] = useState<string | null>(null);
@@ -54,6 +51,13 @@ const SignUpForm = () => {
             ...current,
             [field]: value,
         }));
+
+        setFieldErrors((current) =>{
+            const updated = {...current};
+            delete updated[field];
+            return updated;
+        });
+
         setServerError(null);
     };
 
@@ -102,7 +106,10 @@ const SignUpForm = () => {
                 return;
             }
 
-            router.replace("/pulse");;
+            // Full navigation ensures the new session is available
+            // when the protected platform layout checks authentication.
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+            window.location.assign("/pulse");
         } catch {
             setServerError(
                 "Something went wrong while creating your account. Please try again."
@@ -177,7 +184,7 @@ const SignUpForm = () => {
                     value={values.email}
                     onChange={(event) => updateField("email", event.target.value)}
                     required
-                    aria-invalid={Boolean(fieldErrors.name)}
+                    aria-invalid={Boolean(fieldErrors.email)}
                     aria-describedby={fieldErrors.email ? "email-error" : undefined}
                     className={inputStyles}
                 />
