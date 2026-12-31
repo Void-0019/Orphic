@@ -1,12 +1,8 @@
-import React from 'react'
+import SignUpForm from "@/components/auth/SignUpForm";
 
 const SignUpPage = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <h1 className="font-display text-3xl">
-        Create your account
-      </h1>
-    </div>
+    <SignUpForm />
   );
 }
 

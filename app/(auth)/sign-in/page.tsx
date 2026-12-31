@@ -1,12 +1,8 @@
-import React from 'react'
+import SignInForm from "@/components/auth/SignInForm";
 
 const SignInPage = () => {
   return (
-    <div className='flex min-h-screen items-center justify-center'>
-      <h1 className="font-display text-3xl">
-        Sign in
-      </h1>
-    </div>
+    <SignInForm />
   );
 }
 

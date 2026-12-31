@@ -19,6 +19,20 @@ const initialValues: SignInFormValues = {
   password: "",
 };
 
+function getSignInErrorMessage(code?: string): string {
+  switch(code){
+    case "INVALID_EMAIL_OR_PASSWORD":
+    case "INVALID_PASSWORD":
+    case "USER_NOT_FOUND":
+    case "CREDENTIAL_ACCOUNT_NOT_FOUND": 
+      return "Email or password is incorrect. Please try again.";
+
+    default:
+      return "Unable to sign in. Please check your details and try again.";
+
+  }
+}
+
 
 const SignInForm = () => {
 
@@ -86,9 +100,7 @@ const SignInForm = () => {
       });
 
       if (error) {
-        setServerError(
-          error.message || "Unable to sign in. Please check your credentials."
-        );
+        setServerError(getSignInErrorMessage(error.code));
         return;
       }
 

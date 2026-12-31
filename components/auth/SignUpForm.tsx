@@ -21,6 +21,23 @@ const initialValues: SignUpFormValues = {
     confirmPassword: "",
 };
 
+function getSignUpErrorMessage(code?: string): string {
+    switch(code){
+        case "USER_ALREADY_EXISTS":
+        case "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL":
+            return "An account with this email already exists. Try signing in instead.";
+
+        case "PASSWORD_TOO_SHORT":
+            return "Password must be at least 8 characters.";
+
+        case "PASSWORD_TOO_LONG":
+            return "Password cannot exceed 128 characters.";
+
+        default:
+            return "Unable to create your account. Please try again.";
+    }
+}
+
 const SignUpForm = () => {
 
     const router = useRouter();
@@ -81,9 +98,7 @@ const SignUpForm = () => {
             });
 
             if(error){
-                setServerError(
-                    error.message || "Unable to create your account. Please try again."
-                );
+                setServerError(getSignUpErrorMessage(error.code));
                 return;
             }
 
