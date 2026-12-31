@@ -101,6 +101,8 @@ const SignInForm = () => {
         return;
       }
 
+      // Full navigation avoids the client-side rendering hang after authentication.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
       window.location.assign("/pulse");
     } catch {
       setServerError(
