@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { prisma } from "@/lib/prisma";
 
 import type { ReactNode } from "react";
 
@@ -22,6 +23,21 @@ const PlatformLayout = async ({
   // Redirect unauthenticated users
   if (!session) {
     redirect("/sign-in");
+  }
+
+  // Check whether the authenticated user has completed onboarding.
+  const profile = await prisma.profile.findUnique({
+    where: {
+      userId: session.user.id,
+    },
+    select: {
+      id: true,
+    },
+  });
+
+  // Redirect users who haven't created thier profile.
+  if(!profile){
+    redirect("/onboarding");
   }
 
   return (

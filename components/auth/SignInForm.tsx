@@ -18,18 +18,21 @@ const initialValues: SignInFormValues = {
   password: "",
 };
 
-function getSignInErrorMessage(code?: string): string {
-  switch(code){
-    case "INVALID_EMAIL_OR_PASSWORD":
-    case "INVALID_PASSWORD":
-    case "USER_NOT_FOUND":
-    case "CREDENTIAL_ACCOUNT_NOT_FOUND": 
-      return "Email or password is incorrect. Please try again.";
-
-    default:
-      return "Unable to sign in. Please check your details and try again.";
-
+function getSignInErrorMessage(
+  code?: string,
+  status?: number
+): string {
+  if (
+    status === 401 ||
+    code === "INVALID_EMAIL_OR_PASSWORD" ||
+    code === "INVALID_PASSWORD" ||
+    code === "USER_NOT_FOUND" ||
+    code === "CREDENTIAL_ACCOUNT_NOT_FOUND"
+  ) {
+    return "Email or password is incorrect. Please try again.";
   }
+
+  return "Unable to sign in. Please try again.";
 }
 
 
@@ -97,7 +100,7 @@ const SignInForm = () => {
       });
 
       if (error) {
-        setServerError(getSignInErrorMessage(error.code));
+        setServerError(getSignInErrorMessage(error.code, error.status));
         return;
       }
 

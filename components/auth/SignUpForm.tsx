@@ -109,7 +109,7 @@ const SignUpForm = () => {
             // Full navigation ensures the new session is available
             // when the protected platform layout checks authentication.
             // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-            window.location.assign("/pulse");
+            window.location.assign("/onboarding");
         } catch {
             setServerError(
                 "Something went wrong while creating your account. Please try again."
