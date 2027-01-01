@@ -12,7 +12,12 @@ type ProfileField = keyof ProfileFormInput;
 
 type FieldErrors = Partial<Record<ProfileField, string>>;
 
-const initialValues: ProfileFormInput = {
+type ProfileFormProps = {
+  mode?: "create" | "edit";
+  initialValues?: ProfileFormInput;
+};
+
+const defaultValues: ProfileFormInput = {
     username: "",
     bio: "",
 };
@@ -30,7 +35,10 @@ function getResponseError(payload: unknown): string | null {
     return null;
 }
 
-const ProfileForm = () => {
+const ProfileForm = ({
+  mode = "create",
+  initialValues = defaultValues,
+}: ProfileFormProps) => {
     const [values, setValues] = useState<ProfileFormInput>(initialValues);
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
     const [serverError, setServerError] = useState<string | null>(null);
@@ -48,6 +56,8 @@ const ProfileForm = () => {
             delete updated[field];
             return updated;
         });
+
+        setServerError(null);
     };
 
     const handleSubmit: ComponentProps<"form">["onSubmit"] = async(event) => {
@@ -81,7 +91,7 @@ const ProfileForm = () => {
 
         try {
             const response = await fetch("/api/profile", {
-                method: "POST",
+                method: mode === "edit" ? "PATCH" : "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
@@ -107,10 +117,10 @@ const ProfileForm = () => {
                 return;
             }
 
-            // Full navigation ensures the platform layout sees
-            // the newly created profile before checking access.
-            // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-            window.location.assign("/pulse");
+            const destination = 
+              mode === "edit" ? `/u/${encodeURIComponent(result.data.username)}` : "/pulse";
+
+            window.location.assign(destination);
         } catch {
             setServerError(
                 "Something went wrong while saving your profile. Please try again."
@@ -137,12 +147,13 @@ const ProfileForm = () => {
         </p>
 
         <h1 className="mt-3 font-display text-4xl font-normal tracking-tight text-foreground sm:text-5xl">
-          Create your identity
+              {mode === "edit" ? "Edit your identity" : "Create your identity"}
         </h1>
 
         <p className="mx-auto mt-4 max-w-md text-sm leading-6 text-muted">
           Choose how people discover and recognise you across Orphic.
         </p>
+
       </div>
 
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
@@ -276,7 +287,7 @@ const ProfileForm = () => {
               disabled={isSubmitting}
               className="w-full rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-background transition-colors hover:bg-[#b09cff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {isSubmitting ? "Saving your identity..." : "Save and continue"}
+              {isSubmitting ? "Saving..." : mode === "edit" ? "Save changes" : "Save and continue"}
             </button>
 
             <p className="text-center text-xs text-muted">
